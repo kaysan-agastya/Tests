@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sandi Keyboard Shift</title>
+
+<style>
+body {
+    font-family: system-ui, Arial, sans-serif;
+    background: #121212;
+    color: #ffffff;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+.brand {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #aaaaaa;
+    margin-bottom: 25px;
+}
+
+.section {
+    margin-bottom: 35px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #333;
+}
+
+.section:last-child {
+    border-bottom: none;
+}
+
+h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+label {
+    display: block;
+    margin-top: 14px;
+}
+
+textarea, input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: none;
+    box-sizing: border-box;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 18px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.encrypt-btn {
+    background: #00b894;
+    color: #000;
+}
+
+.decrypt-btn {
+    background: #0984e3;
+    color: #fff;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Sandi Keyboard QWERTY</h2>
+<div class="brand">by: Neru9336</div>
+
+<!-- ENKRIPSI -->
+<div class="section">
+<h3>Enkripsi</h3>
+
+<label>Pesan Asli</label>
+<textarea id="encryptInput" placeholder="Masukkan pesan asli..."></textarea>
+
+<label>Jumlah Shift</label>
+<input type="number" id="encryptShift" min="1" max="6" value="1">
+
+<button class="encrypt-btn" onclick="encryptText()">Enkripsi</button>
+
+<label>Hasil Sandi</label>
+<textarea id="encryptOutput" readonly placeholder="Hasil enkripsi..."></textarea>
+</div>
+
+<!-- DEKRIPSI -->
+<div class="section">
+<h3>Dekripsi</h3>
+
+<label>Pesan Sandi</label>
+<textarea id="decryptInput" placeholder="Masukkan pesan sandi..."></textarea>
+
+<label>Jumlah Shift</label>
+<input type="number" id="decryptShift" min="1" max="6" value="1">
+
+<button class="decrypt-btn" onclick="decryptText()">Dekripsi</button>
+
+<label>Pesan Asli</label>
+<textarea id="decryptOutput" readonly placeholder="Hasil dekripsi..."></textarea>
+</div>
+
+</div>
+
+<script>
+const keyboardRows = [
+    "qwertyuiop",
+    "asdfghjkl",
+    "zxcvbnm"
+];
+
+function encryptText() {
+    process(
+        "encryptInput",
+        "encryptOutput",
+        document.getElementById("encryptShift").value,
+        true
+    );
+}
+
+function decryptText() {
+    process(
+        "decryptInput",
+        "decryptOutput",
+        document.getElementById("decryptShift").value,
+        false
+    );
+}
+
+function process(inputId, outputId, shiftValue, isEncrypt) {
+    const text = document.getElementById(inputId).value.toLowerCase();
+    const shift = parseInt(shiftValue) || 1;
+    let result = "";
+
+    for (let char of text) {
+        let finalChar = char;
+
+        for (let row of keyboardRows) {
+            if (row.includes(char)) {
+                const index = row.indexOf(char);
+                let newIndex;
+
+                if (isEncrypt) {
+                    newIndex = (index + shift) % row.length;
+                } else {
+                    newIndex = (index - shift + row.length) % row.length;
+                }
+
+                finalChar = row[newIndex];
+                break;
+            }
+        }
+        result += finalChar;
+    }
+
+    document.getElementById(outputId).value = result;
+}
+</script>
+
+</body>
+</html>
